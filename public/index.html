@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco-Track | Smart Waste Management Monitoring System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">&#9851;</span><div><b>Eco-Track</b><small>Smart Waste Management Monitoring System</small></div></div>
+  <nav id="nav">
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="bins">Smart Bins</button>
+    <button data-tab="route">Route Optimizer</button>
+    <button data-tab="fleet">Fleet</button>
+    <button data-tab="impact">Impact</button>
+    <button data-tab="about">About</button>
+  </nav>
+  <div class="hdr-actions">
+    <button class="ghost" id="simBtn" type="button">Pause sensors</button>
+    <button class="ghost" id="resetBtn" type="button">Reset demo</button>
+  </div>
+</header>
+<div id="alertbar" hidden></div>
+<div id="toast"></div>
+
+<main>
+<section id="dashboard" class="tab active">
+  <div class="stats" id="stats"></div>
+  <div class="grid2">
+    <div class="card"><h2>Live bin map <small class="live" id="liveTag">&#9679; sensors live</small></h2><div class="map" id="mapDash"></div>
+      <div class="legend"><i class="d ok"></i>&lt;40% <i class="d fill"></i>40-69% <i class="d due"></i>70-89% <i class="d over"></i>90%+ <i class="d depot"></i>Depot</div></div>
+    <div class="card"><h2>Average fill by area</h2><div id="chArea"></div>
+      <h2 style="margin-top:20px">Collection log</h2><div id="log" class="log"></div></div>
+  </div>
+</section>
+
+<section id="bins" class="tab">
+  <div class="grid2 wide-left">
+    <div class="card">
+      <h2>Bins with IoT sensors</h2>
+      <div class="toolbar">
+        <input id="binSearch" type="search" placeholder="Search bin or area...">
+        <select id="binAreaFilter"><option value="">All areas</option></select>
+        <select id="binTypeFilter"><option value="">All types</option><option>General</option><option>Recyclable</option><option>Organic</option></select>
+        <select id="binStateFilter"><option value="">All states</option><option value="OVERFLOW">Overflow (90%+)</option><option value="NEEDS_COLLECTION">Collect (70-89%)</option><option value="FILLING">Filling (40-69%)</option><option value="OK">OK (&lt;40%)</option></select>
+      </div>
+      <div id="binList"></div>
+    </div>
+    <div>
+      <div class="card"><h2>Install new bin</h2>
+        <form id="binForm" class="inline">
+          <input name="name" placeholder="Location name" required>
+          <input name="area" placeholder="Area" required>
+          <select name="type"><option>General</option><option>Recyclable</option><option>Organic</option></select>
+          <input name="fill" type="number" min="0" max="100" step="any" value="0" title="Initial fill %">
+          <input type="hidden" name="x" value="50"><input type="hidden" name="y" value="50">
+          <div class="full"><small>Click the map to set position (default: 50, 50)</small><div class="map small pick" id="mapPick"></div></div>
+          <button class="primary full">Add bin</button>
+        </form></div>
+    </div>
+  </div>
+</section>
+
+<section id="route" class="tab">
+  <div class="grid2">
+    <div class="card"><h2>Optimised collection route</h2><div class="map" id="mapRoute"></div>
+      <div class="legend">Only bins at 70%+ are visited. Route starts and ends at the depot.</div></div>
+    <div class="card"><div id="routeInfo"></div></div>
+  </div>
+</section>
+
+<section id="fleet" class="tab">
+  <div class="grid2">
+    <div class="card"><h2>Collection trucks</h2><div id="truckList"></div></div>
+    <div class="card"><h2>Add truck</h2>
+      <form id="truckForm"><label>Truck name<input name="name" required placeholder="Truck TS-03"></label>
+      <label>Driver<input name="driver" required></label><button class="primary">Add truck</button></form></div>
+  </div>
+</section>
+
+<section id="impact" class="tab">
+  <div class="stats" id="impactStats"></div>
+  <div class="card narrow prose"><h2>Environmental impact</h2>
+    <p>Savings are measured against traditional collection, where a truck visits every bin on a fixed route whether it is full or not. Eco-Track only dispatches trucks to bins that sensors report as 70% full or more, and orders the stops to keep travel short.</p>
+    <p>Assumptions: truck uses 0.35 L diesel per km; burning 1 L diesel emits 2.68 kg CO&#8322;.</p></div>
+</section>
+
+<section id="about" class="tab">
+  <div class="card narrow prose">
+    <h2>About Eco-Track</h2>
+    <p>Eco-Track is an innovative smart waste management monitoring system designed to optimise waste collection. It uses IoT sensors and data analytics to give real-time insight into waste levels, reduce operating costs and promote sustainable waste practices.</p>
+    <h3>Core components</h3>
+    <ul><li>IoT sensors in bins monitor fill levels continuously</li><li>A central cloud platform collects and analyses sensor data</li><li>Dashboards and apps for monitoring and management</li></ul>
+    <h3>How it works</h3>
+    <ol><li>Sensors detect fill level and transmit over wireless networks</li><li>The system identifies which bins need collection, and when</li><li>Optimised routes are generated for trucks, cutting travel time and cost</li></ol>
+    <h3>Benefits</h3>
+    <ul><li>Fewer unnecessary trips, less fuel and lower emissions</li><li>Proactive maintenance and fewer overflows</li><li>Transparency, better resource planning, regulatory compliance</li></ul>
+    <h3>Challenges</h3>
+    <ul><li>High initial installation cost, offset by long-term savings</li><li>Reliable wireless connectivity</li><li>Staff training</li></ul>
+    <h3>Future</h3>
+    <ul><li>Smart-city integration</li><li>AI/ML waste-generation prediction (this demo shows a simple "time to full" forecast)</li><li>Waste sorting and recycling monitoring</li></ul>
+    <p class="team">Narsimha Reddy Engineering College &middot; CSE (Cyber Security) &middot; 2026-2027<br>D. Sharath (25X01A6227) &middot; Guide: Mrs. Chaitanya, Assistant Professor</p>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
